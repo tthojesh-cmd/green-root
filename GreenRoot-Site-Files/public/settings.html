@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings · GREENROOT</title><link rel="icon" type="image/webp" href="/greenroot-logo.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ee;color:#183e2d;font:16px/1.5 system-ui,sans-serif}header{background:#153c2b;color:white}nav,main{width:min(730px,92%);margin:auto}nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:70px}a{color:inherit;text-decoration:none}nav b{letter-spacing:.1em;font-size:14px}nav i{display:inline-block;border-radius:100% 0 100% 0;background:#b3d782;width:19px;height:19px;margin-right:9px;vertical-align:middle}main{padding:32px 0 54px}h1{font:normal clamp(37px,6vw,50px) Georgia;margin:0}p,small{color:#5b7064;margin:6px 0;display:block}small{font-size:14px}h2{margin:26px 0 9px;font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:#4b6b41}section{background:white;border:1px solid #dce5d7;border-radius:19px;padding:0 20px}.row{padding:17px 0;font-weight:600}.row+.row{border-top:1px solid #e9eee6}.row small{font-weight:400;margin:3px 0 0}select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #cbdaca;border-radius:10px;background:#f7faf4;padding:10px}select{width:145px;flex-shrink:0}input{appearance:none;flex:none;width:48px;height:28px;background:#79867f;border-radius:22px;cursor:pointer;margin:0;padding:4px}input:checked{background:#287047}input:before{content:'';display:block;background:white;border-radius:100%;height:20px;width:20px}input:checked:before{transform:translateX(20px)}a.row:hover,button:hover{color:#49751f}footer{margin-top:24px;flex-wrap:wrap}#note{font-size:14px;color:#386640}@media(max-width:480px){.row:has(select){align-items:stretch;flex-direction:column;gap:8px}select{width:100%}section{padding:0 15px}nav{font-size:14px}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}.brand img{width:38px;height:38px;object-fit:contain;border-radius:50%}}
+</style><script src="/voice.js?v=1"></script></head>
+<body><header><nav><a href="/" class="brand"><img src="/greenroot-logo.webp" alt="GreenRoot logo"><b>GREENROOT</b></a><a href="/">← Back to home</a></nav></header>
+<main><h1>Settings</h1><p>Choose how GREENROOT replies on this device.</p>
+<h2>Chat &amp; reading</h2><section>
+<label class="row">Reply and microphone language<select id="Language"><option value="auto">Auto</option><option value="te-IN" selected>తెలుగు</option><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="ta-IN">தமிழ்</option><option value="kn-IN">ಕನ್ನಡ</option><option value="ml-IN">മലയാളം</option><option value="bn-IN">বাংলা</option><option value="mr-IN">मराठी</option><option value="gu-IN">ગુજરાતી</option><option value="ur-IN">اردو</option><option value="ar-SA">العربية</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="ja-JP">日本語</option><option value="zh-CN">中文</option></select></label>
+<label class="row">Chat text size<select id="Size"><option value="normal">Standard</option><option value="large">Large</option><option value="xl">Extra large</option></select></label>
+</section><h2>Voice</h2><section>
+<label class="row"><span>Speak microphone replies<small>Only questions asked with the microphone get a spoken answer. Typed chats stay silent.</small></span><input id="MicReply" type="checkbox" role="switch" checked></label>
+<label class="row"><span>Reply voice<small id="available"></small></span><select id="Speaker"><option value="auto">Automatic</option></select></label>
+<label class="row">Speaking speed<select id="Speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label>
+<div class="row"><button id="preview">Test voice</button><small id="sample" role="status"></small></div>
+</section><h2>Privacy &amp; account</h2><section>
+<label class="row"><span>Save chat history<small>Save new messages to your dashboard when signed in. Turning this off keeps previous chats.</small></span><input id="History" type="checkbox" role="switch" checked></label>
+<a class="row" href="/dashboard.html"><span>My dashboard<small>Profile, farming notes and saved chats</small></span><span>↗</span></a>
+<a class="row" href="/#faq">Help &amp; FAQs <span>↗</span></a></section>
+<footer><button id="reset">Restore defaults</button><span id="note" role="status">Changes save automatically</span></footer></main>
+<script>
+const controls=[...document.querySelectorAll('input,select')],note=document.querySelector('#note');
+function load(){
+ try{for(const el of controls){
+ const v=localStorage.getItem('greenroot'+el.id);
+ if(el.type==='checkbox')el.checked=v!=='off';
+ else el.value=[...el.options].some(o=>o.value===v)?v:([...el.options].find(o=>o.defaultSelected)||el.options[0]).value;
+ }}catch{note.textContent='Browser storage unavailable'}
+}
+function save(el){
+ try{localStorage.setItem('greenroot'+el.id,el.type==='checkbox'?(el.checked?'on':'off'):el.value);note.textContent='Saved on this device'}catch{note.textContent='Could not save. Check browser storage.'}
+}
+controls.forEach(el=>el.onchange=()=>save(el));
+document.querySelector('#reset').onclick=()=>{try{controls.forEach(el=>localStorage.removeItem('greenroot'+el.id));load();note.textContent='Defaults restored'}catch{note.textContent='Could not restore defaults'}};
+const lang=document.querySelector('#Language'),speaker=document.querySelector('#Speaker'),sample=document.querySelector('#sample');
+function chosen(){return lang.value==='auto'?navigator.language:lang.value}
+function populate(){
+ const list=greenVoice.voices(chosen());
+ speaker.replaceChildren(new Option('Automatic','auto'));
+ for(const v of list)speaker.add(new Option(v.name,v.voiceURI));
+ try{if(list.some(v=>v.voiceURI===localStorage.greenrootSpeaker))speaker.value=localStorage.greenrootSpeaker}catch{}
+ document.querySelector('#available').textContent=list.length?'Voices for '+chosen()+' on this device':'Using device speech settings for '+chosen();
+}
+function sync(){load();populate()}
+lang.addEventListener('change',populate);
+document.querySelector('#reset').addEventListener('click',populate);
+window.speechSynthesis?.addEventListener('voiceschanged',populate);
+document.querySelector('#preview').onclick=()=>greenVoice.play(chosen().startsWith('te')?'నమస్కారం! మీ పంట ఎలా ఉంది? ఈ రోజు మీకు ఏం కావాలో చెప్పండి.':chosen().startsWith('en')?'Hello! How is your crop doing today?':lang.selectedOptions[0].textContent,chosen(),sample);
+window.onpagehide=greenVoice.stop;
+sync();window.onpageshow=sync;window.onstorage=sync;
+</script></body></html>

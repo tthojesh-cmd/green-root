@@ -1,0 +1,13 @@
+GREENROOT API KEY SETUP
+
+The supplied Embarko DEPLOY_TOKEN is a deployment credential, not the AI provider API key. It must not be placed in website source files or shipped in this ZIP.
+
+This project expects GEMINI_API_KEY on the server.
+
+1. Copy .env.example to .env
+2. Open .env and set:
+   GEMINI_API_KEY=your_actual_gemini_api_key
+3. Keep .env private. Do not upload it to Git or share it publicly.
+4. On a hosting provider, set GEMINI_API_KEY in the server-side environment variables instead of putting it in browser JavaScript.
+
+The ZIP includes .env.example with an empty value. No actual Gemini API key was supplied in this chat.
