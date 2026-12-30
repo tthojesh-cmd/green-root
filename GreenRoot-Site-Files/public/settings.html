@@ -1,28 +1,157 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings · GREENROOT</title><link rel="icon" type="image/webp" href="/greenroot-logo.webp">
 <style>
-/* Fix oversized logo on Settings page */
-body {
-  background-image: none !important;
+
+/* GREENROOT SETTINGS PAGE FIX */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
   overflow-x: hidden;
 }
 
-main {
-  position: relative;
-  z-index: 2;
-  background: #f6f6ee;
-  width: min(730px, 92%);
-  margin: auto;
-  padding: 32px 0 54px;
+body {
+  background: #f6f6ee !important;
+  color: #183e2d;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-main img {
-  display: none !important;
-}
-
+/* Header */
 header {
+  width: 100%;
+  min-height: 65px;
+  background: #153c2b;
+  color: white;
+  padding: 12px 5%;
   position: relative;
-  z-index: 3;
-}</style><script src="/voice.js?v=1"></script></head>
+  z-index: 10;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* Logo */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.brand img {
+  width: 42px !important;
+  height: 42px !important;
+  object-fit: contain;
+}
+
+/* Main settings area */
+main {
+  width: min(720px, 92%) !important;
+  margin: 35px auto !important;
+  padding: 28px !important;
+  background: #fffdf5 !important;
+  background-image: none !important;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 1;
+}
+
+/* Heading */
+main h1 {
+  font-size: 32px;
+  color: #153c2b;
+  margin: 0 0 8px;
+}
+
+main p {
+  color: #647568;
+}
+
+/* Sections */
+main section {
+  margin: 22px 0;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e4e9df;
+  border-radius: 13px;
+}
+
+/* Settings labels */
+main .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0e9;
+}
+
+/* Dropdowns */
+select {
+  max-width: 100%;
+  min-width: 125px;
+  padding: 10px;
+  border: 1px solid #cbd8c9;
+  border-radius: 9px;
+  background: #f8faf5;
+  color: #183e2d;
+}
+
+/* Buttons */
+button {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 9px;
+  background: #17623e;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #104b30;
+}
+
+/* Footer */
+footer {
+  margin-top: 25px;
+  padding: 20px 0;
+  text-align: center;
+  color: #647568;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  main {
+    width: 94% !important;
+    margin: 18px auto !important;
+    padding: 18px !important;
+  }
+
+  main h1 {
+    font-size: 27px;
+  }
+
+  main .row {
+    align-items: flex-start;
+  }
+}
+</style><script src="/voice.js?v=1"></script></head>
 <body><header><nav><a href="/" class="brand"><img src="/greenroot-logo.webp" alt="GreenRoot logo"><b>GREENROOT</b></a><a href="/">← Back to home</a></nav></header>
 <main><h1>Settings</h1><p>Choose how GREENROOT replies on this device.</p>
 <h2>Chat &amp; reading</h2><section>
